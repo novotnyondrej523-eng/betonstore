@@ -1,25 +1,33 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-import PageTransition from "../components/PageTransition";
 import products from "../data/products";
+import PageTransition from "../components/PageTransition";
 
 export default function Shop() {
+  const isMobile =
+    window.innerWidth < 768;
+
   return (
     <PageTransition>
       <div
         style={{
-          position: "relative",
-          zIndex: 10,
-          padding: "120px 60px",
           minHeight: "100vh",
+
+          padding: isMobile
+            ? "120px 20px 60px"
+            : "140px 60px 80px",
+
+          position: "relative",
+
+          zIndex: 10,
         }}
       >
         {/* HEADER */}
         <motion.div
           initial={{
             opacity: 0,
-            y: 60,
+            y: 30,
           }}
           animate={{
             opacity: 1,
@@ -29,172 +37,197 @@ export default function Shop() {
             duration: 1,
           }}
           style={{
-            marginBottom: "80px",
+            marginBottom: isMobile
+              ? "50px"
+              : "80px",
           }}
         >
           <p
             style={{
               color: "#666",
+
               letterSpacing: "4px",
+
               fontSize: "12px",
+
               marginBottom: "20px",
             }}
           >
-            БЕТОН STORE
+            БЕТОН COLLECTION
           </p>
 
           <h1
             style={{
-              fontSize: "120px",
+              fontSize: isMobile
+                ? "72px"
+                : "clamp(80px, 10vw, 160px)",
+
               margin: 0,
-              letterSpacing: "-6px",
+
               lineHeight: "0.9",
+
+              letterSpacing: isMobile
+                ? "-4px"
+                : "-6px",
+
+              textTransform:
+                "uppercase",
             }}
           >
             SHOP
           </h1>
-
-          <p
-            style={{
-              color: "#888",
-              maxWidth: "520px",
-              lineHeight: "2",
-              marginTop: "30px",
-              fontSize: "16px",
-            }}
-          >
-            Brutalist monochrome essentials engineered for
-            underground urban systems and post-industrial
-            aesthetics.
-          </p>
         </motion.div>
 
-        {/* PRODUCTS */}
+        {/* PRODUCTS GRID */}
         <div
           style={{
             display: "grid",
+
             gridTemplateColumns:
-              "repeat(auto-fit, minmax(420px, 1fr))",
-            gap: "40px",
+              isMobile
+                ? "1fr"
+                : "repeat(3, 1fr)",
+
+            gap: isMobile
+              ? "30px"
+              : "40px",
           }}
         >
-          {products.map((product, index) => (
-            <Link
-              key={product.id}
-              to={`/product/${product.id}`}
-              style={{
-                textDecoration: "none",
-                color: "white",
-              }}
-            >
+          {products.map(
+            (product, index) => (
               <motion.div
+                key={product.id}
                 initial={{
                   opacity: 0,
-                  y: 80,
+                  y: 40,
                 }}
-                whileInView={{
+                animate={{
                   opacity: 1,
                   y: 0,
                 }}
                 transition={{
                   duration: 0.8,
-                  delay: index * 0.1,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                whileHover={{
-                  y: -8,
-                }}
-                style={{
-                  cursor: "pointer",
+                  delay:
+                    index * 0.1,
                 }}
               >
-                {/* IMAGE */}
-                <div
+                <Link
+                  to={`/product/${product.id}`}
                   style={{
-                    height: "700px",
-                    overflow: "hidden",
-                    position: "relative",
-                    background: "#111",
-                    marginBottom: "25px",
+                    textDecoration:
+                      "none",
+
+                    color: "white",
                   }}
                 >
-                  <motion.img
-                    whileHover={{
-                      scale: 1.04,
-                    }}
-                    transition={{
-                      duration: 0.5,
-                    }}
-                    src={product.image}
-                    alt={product.name}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      filter:
-                        "grayscale(100%) brightness(0.75)",
-                    }}
-                  />
-
-                  {/* OVERLAY */}
+                  {/* IMAGE */}
                   <div
                     style={{
-                      position: "absolute",
-                      inset: 0,
-                      background:
-                        "linear-gradient(to top, rgba(0,0,0,0.5), transparent)",
-                    }}
-                  />
-                </div>
+                      overflow:
+                        "hidden",
 
-                {/* INFO */}
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent:
-                      "space-between",
-                    alignItems: "flex-start",
-                  }}
-                >
-                  <div>
-                    <h2
+                      marginBottom:
+                        "24px",
+
+                      background:
+                        "#111",
+                    }}
+                  >
+                    <motion.img
+                      whileHover={{
+                        scale: 1.04,
+                      }}
+                      transition={{
+                        duration: 0.5,
+                      }}
+                      src={product.image}
+                      alt={product.name}
                       style={{
-                        fontSize: "28px",
-                        margin: 0,
-                        marginBottom: "10px",
-                        letterSpacing: "-1px",
+                        width: "100%",
+
+                        height: isMobile
+                          ? "480px"
+                          : "620px",
+
+                        objectFit:
+                          "cover",
+
+                        display:
+                          "block",
+
+                        filter:
+                          "grayscale(100%) contrast(1.05)",
+                      }}
+                    />
+                  </div>
+
+                  {/* INFO */}
+                  <div>
+                    <p
+                      style={{
+                        color:
+                          "#666",
+
+                        fontSize:
+                          "11px",
+
+                        letterSpacing:
+                          "3px",
+
+                        marginBottom:
+                          "14px",
                       }}
                     >
-                      {product.name}
+                      {
+                        product.category
+                      }
+                    </p>
+
+                    <h2
+                      style={{
+                        margin: 0,
+
+                        marginBottom:
+                          "12px",
+
+                        fontSize:
+                          isMobile
+                            ? "22px"
+                            : "26px",
+
+                        letterSpacing:
+                          "-1px",
+
+                        textTransform:
+                          "uppercase",
+                      }}
+                    >
+                      {
+                        product.name
+                      }
                     </h2>
 
                     <p
                       style={{
-                        color: "#666",
-                        fontSize: "11px",
-                        letterSpacing: "3px",
                         margin: 0,
+
+                        color:
+                          "#aaa",
+
+                        fontSize:
+                          "14px",
                       }}
                     >
-                      FW26 SYSTEM
+                      $
+                      {
+                        product.price
+                      }
                     </p>
                   </div>
-
-                  <p
-                    style={{
-                      fontSize: "22px",
-                      color: "#d0d0d0",
-                      margin: 0,
-                    }}
-                  >
-                    {product.price}
-                  </p>
-                </div>
+                </Link>
               </motion.div>
-            </Link>
-          ))}
+            )
+          )}
         </div>
       </div>
     </PageTransition>

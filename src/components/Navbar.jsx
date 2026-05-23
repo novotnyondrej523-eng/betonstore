@@ -1,143 +1,162 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-
-import { useCart } from "../context/CartContext";
 
 export default function Navbar({
   setCartOpen,
 }) {
-  const { cart } = useCart();
-
-  const cartCount = cart.reduce(
-    (total, item) =>
-      total + item.quantity,
-    0
-  );
+  const isMobile =
+    window.innerWidth < 768;
 
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        y: -30,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        duration: 1,
-      }}
+    <nav
       style={{
         position: "fixed",
-        top: "0",
-        left: "0",
+        top: 0,
+        left: 0,
         width: "100%",
-        zIndex: 1000,
-        padding: "32px 50px",
-        boxSizing: "border-box",
+
+        display: "flex",
+        justifyContent:
+          "space-between",
+
+        alignItems: "center",
+
+        padding: isMobile
+          ? "18px 20px"
+          : "28px 40px",
+
+        zIndex: 999,
+
+        backdropFilter: "blur(12px)",
+
+        background:
+          "rgba(0,0,0,0.25)",
+
+        borderBottom:
+          "1px solid rgba(255,255,255,0.05)",
       }}
     >
+      {/* LOGO */}
+      <Link
+        to="/"
+        style={{
+          textDecoration: "none",
+        }}
+      >
+        <h1
+          style={{
+            margin: 0,
+
+            color: "white",
+
+            fontSize: isMobile
+              ? "20px"
+              : "28px",
+
+            fontWeight: "900",
+
+            letterSpacing: isMobile
+              ? "-1px"
+              : "-2px",
+
+            textTransform:
+              "uppercase",
+          }}
+        >
+          бетон
+        </h1>
+      </Link>
+
+      {/* NAV LINKS */}
       <div
         style={{
           display: "flex",
-          justifyContent: "space-between",
+
           alignItems: "center",
+
+          gap: isMobile
+            ? "18px"
+            : "40px",
         }}
       >
-        {/* LOGO */}
-        <Link
-          to="/"
+        <NavLink
+          to="/shop"
+          label="SHOP"
+          mobile={isMobile}
+        />
+
+        <NavLink
+          to="/archive"
+          label="ARCHIVE"
+          mobile={isMobile}
+        />
+
+        <NavLink
+          to="/contact"
+          label="CONTACT"
+          mobile={isMobile}
+        />
+
+        {/* CART BUTTON */}
+        <button
+          onClick={() =>
+            setCartOpen(true)
+          }
           style={{
-            textDecoration: "none",
+            background: "transparent",
+
+            border: "none",
+
             color: "white",
+
+            cursor: "pointer",
+
+            fontSize: isMobile
+              ? "11px"
+              : "12px",
+
+            letterSpacing: "3px",
+
+            padding: 0,
           }}
         >
-          <motion.div
-            whileHover={{
-              opacity: 0.7,
-            }}
-            style={{
-              fontSize: "34px",
-              fontWeight: "900",
-              letterSpacing: "-2px",
-              textTransform: "uppercase",
-            }}
-          >
-            бетон
-          </motion.div>
-        </Link>
-
-        {/* NAV */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "42px",
-          }}
-        >
-          {[
-            {
-              name: "SHOP",
-              path: "/shop",
-            },
-            {
-              name: "ARCHIVE",
-              path: "/archive",
-            },
-            {
-              name: "CONTACT",
-              path: "/contact",
-            },
-          ].map((item) => (
-            <Link
-              key={item.name}
-              to={item.path}
-              style={{
-                textDecoration: "none",
-              }}
-            >
-              <motion.p
-                whileHover={{
-                  opacity: 0.5,
-                }}
-                style={{
-                  color: "#d0d0d0",
-                  fontSize: "12px",
-                  letterSpacing: "4px",
-                  margin: 0,
-                  cursor: "pointer",
-                }}
-              >
-                {item.name}
-              </motion.p>
-            </Link>
-          ))}
-
-          {/* CART */}
-          <motion.button
-            whileHover={{
-              opacity: 0.7,
-            }}
-            whileTap={{
-              scale: 0.96,
-            }}
-            onClick={() =>
-              setCartOpen(true)
-            }
-            style={{
-              background: "transparent",
-              border: "none",
-              color: "white",
-              fontSize: "12px",
-              letterSpacing: "4px",
-              cursor: "pointer",
-              padding: 0,
-            }}
-          >
-            CART ({cartCount})
-          </motion.button>
-        </div>
+          CART
+        </button>
       </div>
-    </motion.div>
+    </nav>
+  );
+}
+
+function NavLink({
+  to,
+  label,
+  mobile,
+}) {
+  return (
+    <Link
+      to={to}
+      style={{
+        color: "white",
+
+        textDecoration: "none",
+
+        fontSize: mobile
+          ? "11px"
+          : "12px",
+
+        letterSpacing: "3px",
+
+        transition: "0.3s",
+
+        opacity: 0.85,
+      }}
+      onMouseEnter={(e) => {
+        e.target.style.opacity = 1;
+      }}
+      onMouseLeave={(e) => {
+        e.target.style.opacity = 0.85;
+      }}
+    >
+      {label}
+    </Link>
   );
 }

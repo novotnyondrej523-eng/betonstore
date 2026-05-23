@@ -13,6 +13,9 @@ export default function Checkout() {
     clearCart,
   } = useCart();
 
+  const isMobile =
+    window.innerWidth < 768;
+
   const completeOrder = () => {
     clearCart();
     navigate("/success");
@@ -23,8 +26,13 @@ export default function Checkout() {
       <div
         style={{
           minHeight: "100vh",
-          padding: "140px 60px 80px",
+
+          padding: isMobile
+            ? "120px 20px 60px"
+            : "140px 60px 80px",
+
           position: "relative",
+
           zIndex: 10,
         }}
       >
@@ -42,14 +50,19 @@ export default function Checkout() {
             duration: 1,
           }}
           style={{
-            marginBottom: "80px",
+            marginBottom: isMobile
+              ? "50px"
+              : "80px",
           }}
         >
           <p
             style={{
               color: "#666",
+
               letterSpacing: "4px",
+
               fontSize: "12px",
+
               marginBottom: "20px",
             }}
           >
@@ -58,11 +71,17 @@ export default function Checkout() {
 
           <h1
             style={{
-              fontSize:
-                "clamp(70px, 10vw, 140px)",
+              fontSize: isMobile
+                ? "64px"
+                : "clamp(70px, 10vw, 140px)",
+
               margin: 0,
+
               lineHeight: "0.9",
-              letterSpacing: "-6px",
+
+              letterSpacing: isMobile
+                ? "-4px"
+                : "-6px",
             }}
           >
             CHECKOUT
@@ -73,9 +92,16 @@ export default function Checkout() {
         <div
           style={{
             display: "grid",
+
             gridTemplateColumns:
-              "1fr 420px",
-            gap: "40px",
+              isMobile
+                ? "1fr"
+                : "1fr 420px",
+
+            gap: isMobile
+              ? "40px"
+              : "40px",
+
             alignItems: "start",
           }}
         >
@@ -96,17 +122,27 @@ export default function Checkout() {
             style={{
               border:
                 "1px solid rgba(255,255,255,0.08)",
+
               background:
                 "rgba(0,0,0,0.35)",
-              backdropFilter: "blur(10px)",
-              padding: "40px",
+
+              backdropFilter:
+                "blur(10px)",
+
+              padding: isMobile
+                ? "24px"
+                : "40px",
             }}
           >
             <h2
               style={{
                 marginTop: 0,
+
                 marginBottom: "40px",
-                fontSize: "28px",
+
+                fontSize: isMobile
+                  ? "24px"
+                  : "28px",
               }}
             >
               SHIPPING DETAILS
@@ -115,7 +151,10 @@ export default function Checkout() {
             <div
               style={{
                 display: "flex",
-                flexDirection: "column",
+
+                flexDirection:
+                  "column",
+
                 gap: "20px",
               }}
             >
@@ -152,17 +191,25 @@ export default function Checkout() {
               <div
                 style={{
                   height: "1px",
+
                   background:
                     "rgba(255,255,255,0.08)",
-                  margin: "20px 0",
+
+                  margin:
+                    "20px 0",
                 }}
               />
 
               <h2
                 style={{
                   margin: 0,
-                  marginBottom: "20px",
-                  fontSize: "28px",
+
+                  marginBottom:
+                    "20px",
+
+                  fontSize: isMobile
+                    ? "24px"
+                    : "28px",
                 }}
               >
                 PAYMENT
@@ -176,8 +223,10 @@ export default function Checkout() {
               <div
                 style={{
                   display: "grid",
+
                   gridTemplateColumns:
                     "1fr 1fr",
+
                   gap: "20px",
                 }}
               >
@@ -211,19 +260,35 @@ export default function Checkout() {
             style={{
               border:
                 "1px solid rgba(255,255,255,0.08)",
+
               background:
                 "rgba(0,0,0,0.35)",
-              backdropFilter: "blur(10px)",
-              padding: "40px",
-              position: "sticky",
-              top: "120px",
+
+              backdropFilter:
+                "blur(10px)",
+
+              padding: isMobile
+                ? "24px"
+                : "40px",
+
+              position: isMobile
+                ? "relative"
+                : "sticky",
+
+              top: isMobile
+                ? "0"
+                : "120px",
             }}
           >
             <h2
               style={{
                 marginTop: 0,
+
                 marginBottom: "35px",
-                fontSize: "28px",
+
+                fontSize: isMobile
+                  ? "24px"
+                  : "28px",
               }}
             >
               ORDER SUMMARY
@@ -233,8 +298,12 @@ export default function Checkout() {
             <div
               style={{
                 display: "flex",
-                flexDirection: "column",
+
+                flexDirection:
+                  "column",
+
                 gap: "24px",
+
                 marginBottom: "40px",
               }}
             >
@@ -243,8 +312,10 @@ export default function Checkout() {
                   key={item.id}
                   style={{
                     display: "flex",
+
                     justifyContent:
                       "space-between",
+
                     gap: "20px",
                   }}
                 >
@@ -252,9 +323,15 @@ export default function Checkout() {
                     <p
                       style={{
                         margin: 0,
-                        marginBottom: "8px",
-                        fontSize: "14px",
-                        letterSpacing: "2px",
+
+                        marginBottom:
+                          "8px",
+
+                        fontSize:
+                          "14px",
+
+                        letterSpacing:
+                          "2px",
                       }}
                     >
                       {item.name}
@@ -263,21 +340,31 @@ export default function Checkout() {
                     <p
                       style={{
                         margin: 0,
-                        color: "#777",
-                        fontSize: "12px",
+
+                        color:
+                          "#777",
+
+                        fontSize:
+                          "12px",
                       }}
                     >
-                      QTY {item.quantity}
+                      QTY{" "}
+                      {
+                        item.quantity
+                      }
                     </p>
                   </div>
 
                   <p
                     style={{
                       margin: 0,
-                      color: "#aaa",
+
+                      color:
+                        "#aaa",
                     }}
                   >
-                    ${item.price}
+                    $
+                    {item.price}
                   </p>
                 </div>
               ))}
@@ -288,24 +375,34 @@ export default function Checkout() {
               style={{
                 borderTop:
                   "1px solid rgba(255,255,255,0.08)",
+
                 paddingTop: "30px",
+
                 marginBottom: "40px",
               }}
             >
               <div
                 style={{
                   display: "flex",
+
                   justifyContent:
                     "space-between",
-                  alignItems: "center",
+
+                  alignItems:
+                    "center",
                 }}
               >
                 <p
                   style={{
                     margin: 0,
+
                     color: "#888",
-                    letterSpacing: "3px",
-                    fontSize: "12px",
+
+                    letterSpacing:
+                      "3px",
+
+                    fontSize:
+                      "12px",
                   }}
                 >
                   TOTAL
@@ -314,7 +411,11 @@ export default function Checkout() {
                 <h2
                   style={{
                     margin: 0,
-                    fontSize: "38px",
+
+                    fontSize:
+                      isMobile
+                        ? "30px"
+                        : "38px",
                   }}
                 >
                   ${totalPrice}
@@ -333,13 +434,24 @@ export default function Checkout() {
               onClick={completeOrder}
               style={{
                 width: "100%",
-                background: "white",
+
+                background:
+                  "white",
+
                 color: "black",
+
                 border: "none",
-                padding: "22px",
+
+                padding:
+                  "22px",
+
                 fontWeight: "700",
-                letterSpacing: "3px",
+
+                letterSpacing:
+                  "3px",
+
                 cursor: "pointer",
+
                 fontSize: "12px",
               }}
             >
@@ -354,10 +466,19 @@ export default function Checkout() {
 
 const inputStyle = {
   background: "transparent",
+
   border:
     "1px solid rgba(255,255,255,0.08)",
+
   padding: "18px",
+
   color: "white",
+
   fontSize: "14px",
+
   outline: "none",
+
+  width: "100%",
+
+  boxSizing: "border-box",
 };

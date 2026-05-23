@@ -77,6 +77,9 @@ export default function App() {
   const [loading, setLoading] =
     useState(true);
 
+  const isMobile =
+    window.innerWidth < 768;
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
@@ -95,7 +98,10 @@ export default function App() {
           fontFamily: "Arial, sans-serif",
           overflowX: "hidden",
           position: "relative",
-          cursor: "none",
+
+          cursor: !isMobile
+            ? "none"
+            : "default",
         }}
       >
         {/* BACKGROUND */}
@@ -113,17 +119,36 @@ export default function App() {
         <div
           style={{
             position: "fixed",
-            bottom: "-40px",
-            right: "-10px",
-            fontSize:
-              "clamp(120px, 22vw, 340px)",
+
+            bottom: isMobile
+              ? "-10px"
+              : "-40px",
+
+            right: isMobile
+              ? "-5px"
+              : "-10px",
+
+            fontSize: isMobile
+              ? "120px"
+              : "clamp(120px, 22vw, 340px)",
+
             fontWeight: "900",
-            color: "rgba(255,255,255,0.04)",
+
+            color:
+              "rgba(255,255,255,0.04)",
+
             zIndex: 1,
+
             pointerEvents: "none",
-            letterSpacing: "-20px",
+
+            letterSpacing: isMobile
+              ? "-8px"
+              : "-20px",
+
             userSelect: "none",
-            textTransform: "uppercase",
+
+            textTransform:
+              "uppercase",
           }}
         >
           бетон
@@ -133,7 +158,9 @@ export default function App() {
         <Loader loading={loading} />
 
         {/* CURSOR */}
-        <CustomCursor />
+        {!isMobile && (
+          <CustomCursor />
+        )}
 
         {/* CART */}
         <Cart
