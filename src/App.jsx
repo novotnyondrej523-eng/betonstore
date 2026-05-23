@@ -22,8 +22,6 @@ import Product from "./pages/Product";
 import Checkout from "./pages/Checkout";
 import Success from "./pages/Success";
 
-import videoBg from "./assets/video.mp4";
-
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -100,38 +98,14 @@ export default function App() {
           cursor: "none",
         }}
       >
-        {/* VIDEO BACKGROUND */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          style={{
-            position: "fixed",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            zIndex: 0,
-            filter:
-              "grayscale(100%) brightness(0.55) contrast(1.05)",
-            transform: "scale(1.03)",
-          }}
-        >
-          <source
-            src={videoBg}
-            type="video/mp4"
-          />
-        </video>
-
-        {/* OVERLAY */}
+        {/* BACKGROUND */}
         <div
           style={{
             position: "fixed",
             inset: 0,
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.72))",
-            zIndex: 1,
+              "linear-gradient(to bottom, #0a0a0a, #050505)",
+            zIndex: 0,
           }}
         />
 
@@ -145,7 +119,7 @@ export default function App() {
               "clamp(120px, 22vw, 340px)",
             fontWeight: "900",
             color: "rgba(255,255,255,0.04)",
-            zIndex: 2,
+            zIndex: 1,
             pointerEvents: "none",
             letterSpacing: "-20px",
             userSelect: "none",
